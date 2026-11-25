@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="g" cx="38%" cy="32%" r="80%">
+      <stop offset="0%" stop-color="#f6d488"/>
+      <stop offset="55%" stop-color="#dfa63f"/>
+      <stop offset="100%" stop-color="#b97a1c"/>
+    </radialGradient>
+  </defs>
+  <circle cx="256" cy="256" r="238" fill="url(#g)"/>
+  <circle cx="256" cy="256" r="238" fill="none" stroke="#8a5a10" stroke-width="10"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#8a5a10" stroke-width="5" stroke-dasharray="4 10"/>
+  <text x="256" y="248" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
+        font-size="118" font-weight="900" fill="#3a2405" letter-spacing="2">DNR</text>
+  <text x="256" y="318" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
+        font-size="44" font-weight="700" fill="#3a2405" letter-spacing="6">DONOTRUG</text>
+  <text x="256" y="372" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
+        font-size="30" font-weight="700" fill="#6b4307" letter-spacing="4">EST. BSC • 2026</text>
+</svg>

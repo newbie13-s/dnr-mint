@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DoNotRug ($DNR) — Free Mint for Agent ID Holders</title>
+<meta name="description" content="DoNotRug ($DNR) — the Agent ID-gated share token that cannot be rugged. Free mint 1 share (1,000,000 DNR) for every Binance Agent ID holder. Immutable prices, locked transfers until the pool opens.">
+<link rel="icon" href="logo.svg">
+<style>
+  :root{
+    --ink:#17110b; --sand:#e8c98a; --spice:#e07b39; --spice2:#c85a1e;
+    --card:#241a10; --card2:#2d2013; --line:#4a3517; --text:#f3e9d7; --muted:#b8a888;
+    --good:#7fc96b; --bad:#e06b5a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:radial-gradient(1200px 600px at 50% -10%, #3a2410 0%, var(--ink) 55%) fixed, var(--ink);
+       color:var(--text); font-family:'Segoe UI', system-ui, -apple-system, sans-serif; min-height:100vh;}
+  .wrap{max-width:760px; margin:0 auto; padding:28px 18px 60px;}
+  header{text-align:center; padding:18px 0 8px;}
+  .logo{width:120px; height:120px; border-radius:24px; box-shadow:0 10px 34px rgba(0,0,0,.5);}
+  .badge-fallback{display:none; width:120px; height:120px; margin:0 auto; border-radius:24px;
+    background:linear-gradient(145deg, var(--spice), var(--spice2)); align-items:center; justify-content:center;
+    font-size:34px; font-weight:800; color:#fff; box-shadow:0 10px 34px rgba(0,0,0,.5);}
+  h1{font-size:40px; letter-spacing:.5px; margin-top:14px;}
+  h1 .dnr{color:var(--sand);}
+  .tagline{color:var(--muted); margin-top:8px; font-size:16px; line-height:1.5;}
+  .tagline b{color:var(--text);}
+  .card{background:linear-gradient(180deg, var(--card2), var(--card)); border:1px solid var(--line);
+        border-radius:18px; padding:22px; margin-top:20px; box-shadow:0 12px 30px rgba(0,0,0,.35);}
+  .card h2{font-size:19px; margin-bottom:12px; color:var(--sand);}
+  .feats{display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; font-size:14.5px; line-height:1.45;}
+  .feats div::before{content:"✅ ";}
+  @media (max-width:560px){ .feats{grid-template-columns:1fr;} }
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; text-align:center;}
+  .stat .num{font-size:24px; font-weight:700; color:var(--sand);}
+  .stat .lbl{font-size:12.5px; color:var(--muted); margin-top:3px;}
+  @media (max-width:560px){ .stats{grid-template-columns:1fr 1fr;} }
+  .bar{height:14px; background:#171008; border:1px solid var(--line); border-radius:99px; overflow:hidden; margin-top:14px;}
+  .bar > div{height:100%; width:0%; background:linear-gradient(90deg, var(--spice), var(--sand)); transition:width .6s;}
+  .bar-note{font-size:13px; color:var(--muted); margin-top:7px; text-align:center;}
+  button{cursor:pointer; border:none; border-radius:12px; font-size:16px; font-weight:700;
+         padding:14px 20px; width:100%; transition:transform .05s, opacity .2s;}
+  button:active{transform:scale(.99);}
+  button:disabled{opacity:.45; cursor:not-allowed;}
+  .btn-main{background:linear-gradient(180deg, var(--spice), var(--spice2)); color:#fff;}
+  .btn-ghost{background:transparent; border:1px solid var(--line); color:var(--text); margin-top:10px;}
+  .row{display:flex; gap:10px; align-items:stretch;}
+  .row input{flex:1; background:#171008; border:1px solid var(--line); border-radius:12px; color:var(--text);
+             font-size:16px; padding:12px 14px; width:100%;}
+  .row button{width:auto; white-space:nowrap;}
+  .status{font-size:14.5px; line-height:1.55; background:#171008; border:1px solid var(--line);
+          border-radius:12px; padding:13px 15px; margin-top:14px; display:none;}
+  .status.show{display:block;}
+  .status .ok{color:var(--good);} .status .no{color:var(--bad);}
+  .addr{font-family:ui-monospace, Menlo, monospace; font-size:13px; word-break:break-all; color:var(--sand);}
+  .links{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+  .links a{flex:1; text-align:center; text-decoration:none; color:var(--text); border:1px solid var(--line);
+           border-radius:12px; padding:11px 8px; font-size:14px; font-weight:600; background:#1d1409;}
+  .note{font-size:13px; color:var(--muted); line-height:1.55; margin-top:12px;}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:28px; line-height:1.6;}
+  .hidden{display:none !important;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="logo.svg" alt="DoNotRug logo"
+         onerror="this.style.display='none';document.getElementById('bf').style.display='flex';">
+    <div class="badge-fallback" id="bf">DNR</div>
+    <h1>DoNotRug <span class="dnr">$DNR</span></h1>
+    <p class="tagline">The Agent ID-gated share token that <b>cannot be rugged</b>.<br>
+    Token share khusus pemegang Agent ID yang <b>tidak bisa di-rug</b> — harga &amp; supply terkunci permanen di kontrak.</p>
+  </header>
+
+  <div class="card">
+    <h2>Why DNR / Kenapa DNR</h2>
+    <div class="feats">
+      <div>Immutable prices &amp; supply cap — the owner can't change them, ever</div>
+      <div>Free mint: 1 share for every Binance Agent ID holder (0.0002 BNB mint fee)</div>
+      <div>Paid shares: 0.0015 BNB — 1 share = 1,000,000 DNR</div>
+      <div>Transfers locked until 500 paid shares are sold, then the pool opens forever</div>
+      <div>No admin keys. No hidden mint. The contract is the promise.</div>
+      <div>Source verified on Sourcify (exact match)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Live Stats / Statistik Langsung</h2>
+    <div class="stats">
+      <div class="stat"><div class="num" id="stTotal">…</div><div class="lbl">Shares minted / terkumpul (of 1,000)</div></div>
+      <div class="stat"><div class="num" id="stPaid">…</div><div class="lbl">Paid shares / berbayar</div></div>
+      <div class="stat"><div class="num" id="stPool">…</div><div class="lbl">Pool status / status pool</div></div>
+    </div>
+    <div class="bar"><div id="barFill"></div></div>
+    <div class="bar-note" id="barNote">Loading on-chain data… / Memuat data on-chain…</div>
+  </div>
+
+  <div class="card">
+    <h2>Mint</h2>
+    <button class="btn-main" id="btnConnect">Connect Wallet / Hubungkan Wallet</button>
+    <div class="status" id="walletStatus"></div>
+
+    <div id="mintBox" class="hidden">
+      <button class="btn-main" id="btnFree" style="margin-top:14px;">🎁 FREE MINT — 1 Share = 1,000,000 DNR (fee 0.0002 BNB)</button>
+      <div class="row" style="margin-top:12px;">
+        <input type="number" id="qty" min="1" step="1" value="1" aria-label="Number of paid shares">
+        <button class="btn-main" id="btnBuy">Buy Shares / Beli Share</button>
+      </div>
+      <p class="note" id="buyNote">Paid share: 0.0015 BNB each / per share.</p>
+    </div>
+    <div class="status" id="txStatus"></div>
+    <p class="note">Minting requires a BSC wallet holding a <b>Binance Agent ID</b> (doninfd.ai holders included).
+    The contract itself enforces the gate — wallets without an Agent ID will be rejected on-chain.<br>
+    Mint hanya untuk wallet BSC yang memegang <b>Binance Agent ID</b> — gerbangnya ditegakkan langsung oleh kontrak.</p>
+  </div>
+
+  <div class="card">
+    <h2>Contract / Kontrak (BSC)</h2>
+    <div class="addr" id="contractAddr">0x803fd8f0189fe3eaa8fe7a5bceb0e14938a7a9f4</div>
+    <div class="links">
+      <a href="#" id="copyBtn">📋 Copy Address</a>
+      <a href="https://bscscan.com/token/0x803fd8f0189fe3eaa8fe7a5bceb0e14938a7a9f4" target="_blank" rel="noopener">🔍 BscScan</a>
+      <a href="https://bscscan.com/address/0x803fd8f0189fe3eaa8fe7a5bceb0e14938a7a9f4#writeContract" target="_blank" rel="noopener">✍️ Write Contract</a>
+    </div>
+    <p class="note">⚠️ Transfers stay locked until 500 paid shares are sold. After that, the pool opens permanently and DNR trades freely.
+    Transfer terkunci sampai 500 share berbayar terjual — setelah itu pool terbuka selamanya.</p>
+  </div>
+
+  <footer>
+    DoNotRug ($DNR) — a Dhe Stone project • @DheStoneID<br>
+    Always verify the contract address above before minting. / Selalu periksa alamat kontrak di atas sebelum mint.
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script>
+const CONTRACT = "0x803fd8f0189fe3eaa8fe7a5bceb0e14938a7a9f4";
+const BSC_RPC  = "https://bsc-dataseed.binance.org";
+const BSC_CHAIN_ID = 56n;
+const ABI = [
+  "function totalShares() view returns (uint256)",
+  "function paidShares() view returns (uint256)",
+  "function poolOpen() view returns (bool)",
+  "function freeClaimed(address) view returns (bool)",
+  "function sharesOf(address) view returns (uint256)",
+  "function balanceOf(address) view returns (uint256)",
+  "function hasAgentId(address) view returns (bool)",
+  "function FREE_MINT_FEE() view returns (uint256)",
+  "function SHARE_PRICE() view returns (uint256)",
+  "function MAX_SHARES() view returns (uint256)",
+  "function POOL_OPEN_PAID_SHARES() view returns (uint256)",
+  "function freeMint() payable",
+  "function mintShares(uint256 n) payable"
+];
+const ERRORS = {
+  NotAgentIdHolder: "This wallet does not hold a Binance Agent ID, so it cannot mint. / Wallet ini tidak memegang Binance Agent ID, jadi tidak bisa mint.",
+  FreeAlreadyClaimed: "This wallet already used its one free share. / Wallet ini sudah memakai jatah freemint-nya.",
+  CapExceeded: "Share cap reached — sold out. / Cap share tercapai — habis.",
+  WrongValue: "Wrong BNB amount sent. / Jumlah BNB yang dikirim salah.",
+  ZeroShares: "Quantity must be at least 1. / Jumlah minimal 1."
+};
+let feeWei = 200000000000000n;        // 0.0002 BNB fallback
+let priceWei = 1500000000000000n;     // 0.0015 BNB fallback
+let maxShares = 1000n, poolThreshold = 500n;
+let account = null, walletContract = null;
+
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("id-ID");
+function showStatus(el, html){ el.innerHTML = html; el.classList.add("show"); }
+
+async function loadStats(){
+  try{
+    const ro = new ethers.Contract(CONTRACT, ABI, new ethers.JsonRpcProvider(BSC_RPC));
+    const [total, paid, open, fee, price, max, thr] = await Promise.all([
+      ro.totalShares(), ro.paidShares(), ro.poolOpen(),
+      ro.FREE_MINT_FEE(), ro.SHARE_PRICE(), ro.MAX_SHARES(), ro.POOL_OPEN_PAID_SHARES()
+    ]);
+    feeWei = fee; priceWei = price; maxShares = max; poolThreshold = thr;
+    $("stTotal").textContent = fmt(Number(total));
+    $("stPaid").textContent  = fmt(Number(paid));
+    $("stPool").textContent  = open ? "OPEN / TERBUKA" : "Locked / Terkunci";
+    const pct = Math.min(100, Number(paid) * 100 / Number(thr));
+    $("barFill").style.width = pct + "%";
+    $("barNote").textContent = open
+      ? "Pool is OPEN — DNR transfers are unlocked forever. / Pool TERBUKA — transfer DNR bebas selamanya."
+      : `Pool opens at ${fmt(Number(thr))} paid shares — ${fmt(Number(paid))} sold so far. / Pool terbuka pada ${fmt(Number(thr))} share berbayar — sejauh ini ${fmt(Number(paid))} terjual.`;
+    $("buyNote").textContent = `Paid share: ${ethers.formatEther(priceWei)} BNB each / per share. Free mint fee: ${ethers.formatEther(feeWei)} BNB.`;
+    $("btnFree").textContent = `🎁 FREE MINT — 1 Share = 1,000,000 DNR (fee ${ethers.formatEther(feeWei)} BNB)`;
+    if (account) refreshWallet(ro);
+  }catch(e){ $("barNote").textContent = "Could not load on-chain data — refresh to retry. / Gagal memuat data on-chain — muat ulang untuk mencoba lagi."; }
+}
+
+async function refreshWallet(ro){
+  try{
+    ro = ro || new ethers.Contract(CONTRACT, ABI, new ethers.JsonRpcProvider(BSC_RPC));
+    const [has, claimed, shares, bal] = await Promise.all([
+      ro.hasAgentId(account), ro.freeClaimed(account), ro.sharesOf(account), ro.balanceOf(account)
+    ]);
+    showStatus($("walletStatus"),
+      `Connected / Terhubung: <span class="addr">${account}</span><br>` +
+      `Agent ID: ${has ? '<span class="ok">YES / YA ✓</span>' : '<span class="no">NOT FOUND / TIDAK ADA ✗</span>'} · ` +
+      `Free mint: ${claimed ? "already used / sudah dipakai" : '<span class="ok">available / tersedia</span>'}<br>` +
+      `Your shares / Share kamu: <b>${fmt(Number(shares))}</b> · Balance: <b>${fmt(Number(bal / 1000000000000000000n))} DNR</b>`);
+    $("btnFree").disabled = claimed || !has;
+  }catch(e){ /* read failure is non-fatal */ }
+}
+
+async function ensureBsc(provider){
+  const net = await provider.getNetwork();
+  if (net.chainId === BSC_CHAIN_ID) return;
+  try{
+    await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x38" }] });
+  }catch(e){
+    if (e.code === 4902){
+      await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{
+        chainId: "0x38", chainName: "BNB Smart Chain",
+        nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
+        rpcUrls: [BSC_RPC], blockExplorerUrls: ["https://bscscan.com"]
+      }]});
+    } else throw e;
+  }
+}
+
+$("btnConnect").onclick = async () => {
+  if (!window.ethereum){
+    showStatus($("walletStatus"), '<span class="no">No EVM wallet found. Open this page inside Binance Wallet / MetaMask / Trust Wallet browser. / Wallet EVM tidak ditemukan. Buka halaman ini dari browser di dalam wallet kamu.</span>');
+    return;
+  }
+  try{
+    const provider = new ethers.BrowserProvider(window.ethereum);
+    await provider.send("eth_requestAccounts", []);
+    await ensureBsc(provider);
+    const signer = await provider.getSigner();
+    account = await signer.getAddress();
+    walletContract = new ethers.Contract(CONTRACT, ABI, signer);
+    $("btnConnect").textContent = "Connected / Terhubung ✓";
+    $("btnConnect").disabled = true;
+    $("mintBox").classList.remove("hidden");
+    refreshWallet();
+  }catch(e){ showStatus($("walletStatus"), '<span class="no">' + friendly(e) + "</span>"); }
+};
+
+function friendly(e){
+  const s = (e && (e.shortMessage || e.message) || "Transaction failed").toString();
+  for (const k in ERRORS) if (s.includes(k)) return ERRORS[k];
+  if (e && e.code === "ACTION_REJECTED") return "Transaction rejected in wallet. / Transaksi ditolak di wallet.";
+  return s.slice(0, 220);
+}
+
+async function sendTx(fn, label){
+  const el = $("txStatus");
+  try{
+    showStatus(el, "Waiting for wallet confirmation… / Menunggu konfirmasi di wallet…");
+    const tx = await fn();
+    showStatus(el, `Sent — waiting for confirmation… / Terkirim — menunggu konfirmasi… <a class="addr" target="_blank" rel="noopener" href="https://bscscan.com/tx/${tx.hash}">${tx.hash}</a>`);
+    const rc = await tx.wait();
+    if (rc.status === 1){
+      showStatus(el, `<span class="ok">✅ ${label} success! / berhasil!</span> <a class="addr" target="_blank" rel="noopener" href="https://bscscan.com/tx/${tx.hash}">View on BscScan</a>`);
+      loadStats();
+    } else showStatus(el, '<span class="no">Transaction failed on-chain. / Transaksi gagal on-chain.</span>');
+  }catch(e){ showStatus(el, '<span class="no">' + friendly(e) + "</span>"); }
+}
+
+$("btnFree").onclick = () => { if (walletContract) sendTx(() => walletContract.freeMint({ value: feeWei }), "Free mint"); };
+$("btnBuy").onclick = () => {
+  if (!walletContract) return;
+  const n = parseInt($("qty").value, 10);
+  if (!n || n < 1){ showStatus($("txStatus"), '<span class="no">' + ERRORS.ZeroShares + "</span>"); return; }
+  sendTx(() => walletContract.mintShares(BigInt(n), { value: priceWei * BigInt(n) }), `Buy ${n} share(s)`);
+};
+$("copyBtn").onclick = async (ev) => {
+  ev.preventDefault();
+  try{ await navigator.clipboard.writeText(CONTRACT); $("copyBtn").textContent = "✅ Copied / Tersalin"; }
+  catch(e){ $("copyBtn").textContent = CONTRACT; }
+  setTimeout(() => $("copyBtn").textContent = "📋 Copy Address", 1800);
+};
+
+loadStats();
+</script>
+</body>
+</html>
